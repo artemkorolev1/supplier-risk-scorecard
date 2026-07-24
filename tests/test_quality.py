@@ -41,13 +41,26 @@ class TestUSAwardSchema:
         validated = USAwardSchema.validate(df, lazy=True)
         assert len(validated) == 0
 
-    def test_nullable_fields_accept_none(self):
+    def test_required_fields_reject_none(self):
         df = pd.DataFrame({
             "award_id": [None],
-            "recipient_name": [None],
+            "recipient_name": ["Test Corp"],
+            "funding_agency": ["DOD"],
+            "awarding_agency": ["Navy"],
+            "total_obligation": [500000.0],
+            "naics_code": ["336411"],
+            "end_date": ["2026-12-31"],
+        })
+        with pytest.raises(SchemaErrors):
+            USAwardSchema.validate(df, lazy=True)
+
+    def test_optional_fields_still_accept_none(self):
+        df = pd.DataFrame({
+            "award_id": ["ABC-123"],
+            "recipient_name": ["Test Corp"],
             "funding_agency": [None],
             "awarding_agency": [None],
-            "total_obligation": [None],
+            "total_obligation": [500000.0],
             "naics_code": [None],
             "end_date": [None],
         })

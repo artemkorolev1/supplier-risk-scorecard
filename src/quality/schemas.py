@@ -8,11 +8,11 @@ def min_length(series, *, min_value):
 
 
 class USAwardSchema(DataFrameModel):
-    award_id: str = Field(nullable=True)
-    recipient_name: str = Field(nullable=True)
+    award_id: str = Field()
+    recipient_name: str = Field()
     funding_agency: str = Field(nullable=True)
     awarding_agency: str = Field(nullable=True)
-    total_obligation: float = Field(nullable=True, ge=0)
+    total_obligation: float = Field(ge=0)
     naics_code: str = Field(nullable=True)
     end_date: str = Field(nullable=True)
 
