@@ -11,7 +11,9 @@ docs/
 ├── plans/                         — phase plans, data coverage analysis, sprint breakdowns
 ├── architecture/                  — ADRs, diagrams, trade-off analysis
 ├── decisions/                     — decision log / ADRs
+├── drawings/                      — visual diagrams and maps (e.g., [scorecard-mapping.md](file:///home/artem/dev/supplier-risk-scorecard/docs/drawings/scorecard-mapping.md), [scorecard-mapping.excalidraw](file:///home/artem/dev/supplier-risk-scorecard/docs/drawings/scorecard-mapping.excalidraw), [system-architecture.excalidraw](file:///home/artem/dev/supplier-risk-scorecard/docs/drawings/system-architecture.excalidraw), [software-architecture.excalidrawlib](file:///home/artem/dev/supplier-risk-scorecard/docs/drawings/software-architecture.excalidrawlib))
 └── handoffs/                      — project handoffs, context handovers
 ```
 
 This folder grows as the project does.
+

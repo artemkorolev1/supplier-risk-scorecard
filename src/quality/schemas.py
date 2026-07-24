@@ -1,4 +1,4 @@
-from pandera import DataFrameModel, Field
+from pandera.pandas import DataFrameModel, Field
 
 
 class USAwardSchema(DataFrameModel):

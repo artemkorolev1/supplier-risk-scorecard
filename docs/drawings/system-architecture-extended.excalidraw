@@ -1,0 +1,669 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "hermes-agent",
+  "elements": [
+    {
+      "type": "text",
+      "id": "title",
+      "x": 300,
+      "y": 10,
+      "text": "Supplier Scorecard \u2013 Extended System Architecture",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "originalText": "Supplier Scorecard \u2013 Extended System Architecture",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "src_apis",
+      "x": 30,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#e1f5fe",
+      "fillStyle": "solid",
+      "strokeColor": "#01579b",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_src_apis",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_src_apis",
+      "x": 35,
+      "y": 85,
+      "width": 190,
+      "height": 70,
+      "text": "External APIs\n- USAspending\n- SEC EDGAR\n- Google News\n- GDELT\n- Wikidata",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "src_apis",
+      "originalText": "External APIs\n- USAspending\n- SEC EDGAR\n- Google News\n- GDELT\n- Wikidata",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "bank_api",
+      "x": 260,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#e1f5fe",
+      "fillStyle": "solid",
+      "strokeColor": "#01579b",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_bank_api",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_bank_api",
+      "x": 265,
+      "y": 85,
+      "width": 190,
+      "height": 70,
+      "text": "Bank Data APIs\n- Open Banking\n- Transaction Streams",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "bank_api",
+      "originalText": "Bank Data APIs\n- Open Banking\n- Transaction Streams",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "stream_ingest",
+      "x": 490,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#e1f5fe",
+      "fillStyle": "solid",
+      "strokeColor": "#01579b",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_stream_ingest",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_stream_ingest",
+      "x": 495,
+      "y": 85,
+      "width": 190,
+      "height": 70,
+      "text": "Streaming Ingestion\n- Kafka Topics\n- Real\u2011time Feeds",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "stream_ingest",
+      "originalText": "Streaming Ingestion\n- Kafka Topics\n- Real\u2011time Feeds",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "dagster",
+      "x": 150,
+      "y": 200,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#fff4e6",
+      "fillStyle": "solid",
+      "strokeColor": "#d9480f",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_dagster",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_dagster",
+      "x": 155,
+      "y": 205,
+      "width": 190,
+      "height": 70,
+      "text": "Dagster Orchestrator\n- Pipelines\n- Asset Graph",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "dagster",
+      "originalText": "Dagster Orchestrator\n- Pipelines\n- Asset Graph",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "norm",
+      "x": 380,
+      "y": 200,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#e3fafc",
+      "fillStyle": "solid",
+      "strokeColor": "#0b7285",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_norm",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_norm",
+      "x": 385,
+      "y": 205,
+      "width": 190,
+      "height": 70,
+      "text": "Data Normalizer\n- Schema Mapping\n- Enrichment",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "norm",
+      "originalText": "Data Normalizer\n- Schema Mapping\n- Enrichment",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "postgres",
+      "x": 270,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#e3fafc",
+      "fillStyle": "solid",
+      "strokeColor": "#0b7285",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_postgres",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_postgres",
+      "x": 275,
+      "y": 325,
+      "width": 190,
+      "height": 70,
+      "text": "PostgreSQL DB\n- Core Tables\n- pgvector embeddings",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "postgres",
+      "originalText": "PostgreSQL DB\n- Core Tables\n- pgvector embeddings",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "fastapi",
+      "x": 70,
+      "y": 440,
+      "width": 180,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "solid",
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_fastapi",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_fastapi",
+      "x": 75,
+      "y": 445,
+      "width": 170,
+      "height": 70,
+      "text": "FastAPI Service\n- Report API\n- Auth",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "fastapi",
+      "originalText": "FastAPI Service\n- Report API\n- Auth",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "langgraph",
+      "x": 310,
+      "y": 440,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "solid",
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_langgraph",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_langgraph",
+      "x": 315,
+      "y": 445,
+      "width": 190,
+      "height": 70,
+      "text": "LangGraph Scoring Engine\n- Category Scoring\n- Evidence Trail",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "langgraph",
+      "originalText": "LangGraph Scoring Engine\n- Category Scoring\n- Evidence Trail",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "streamlit",
+      "x": 30,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#fff0f6",
+      "fillStyle": "solid",
+      "strokeColor": "#c2255c",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_streamlit",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_streamlit",
+      "x": 35,
+      "y": 565,
+      "width": 190,
+      "height": 70,
+      "text": "Streamlit Dashboard\n- Risk Visuals\n- Interactive Filters",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "streamlit",
+      "originalText": "Streamlit Dashboard\n- Risk Visuals\n- Interactive Filters",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "reports",
+      "x": 310,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "roundness": {
+        "type": 3
+      },
+      "backgroundColor": "#fff0f6",
+      "fillStyle": "solid",
+      "strokeColor": "#c2255c",
+      "strokeWidth": 2,
+      "boundElements": [
+        {
+          "id": "t_reports",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "t_reports",
+      "x": 315,
+      "y": 565,
+      "width": 190,
+      "height": 70,
+      "text": "Generated Report\n- PDF/HTML\n- Export",
+      "fontSize": 12,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "reports",
+      "originalText": "Generated Report\n- PDF/HTML\n- Export",
+      "autoResize": true
+    },
+    {
+      "type": "arrow",
+      "id": "a1",
+      "x": 230,
+      "y": 160,
+      "width": 80,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -80,
+          0
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "src_apis"
+      },
+      "endBinding": {
+        "elementId": "dagster"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a2",
+      "x": 360,
+      "y": 160,
+      "width": 110,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -110,
+          0
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "bank_api"
+      },
+      "endBinding": {
+        "elementId": "dagster"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a3",
+      "x": 590,
+      "y": 160,
+      "width": 240,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -240,
+          0
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "stream_ingest"
+      },
+      "endBinding": {
+        "elementId": "dagster"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a4",
+      "x": 250,
+      "y": 280,
+      "width": 130,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          130,
+          0
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "dagster"
+      },
+      "endBinding": {
+        "elementId": "norm"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a5",
+      "x": 480,
+      "y": 280,
+      "width": 110,
+      "height": 40,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -110,
+          40
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "norm"
+      },
+      "endBinding": {
+        "elementId": "postgres"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a6",
+      "x": 370,
+      "y": 400,
+      "width": 210,
+      "height": 40,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -210,
+          40
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "postgres"
+      },
+      "endBinding": {
+        "elementId": "fastapi"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a7",
+      "x": 250,
+      "y": 480,
+      "width": 60,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "fastapi"
+      },
+      "endBinding": {
+        "elementId": "langgraph"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a8",
+      "x": 510,
+      "y": 520,
+      "width": 100,
+      "height": 40,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -100,
+          40
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "langgraph"
+      },
+      "endBinding": {
+        "elementId": "reports"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a9",
+      "x": 160,
+      "y": 520,
+      "width": 30,
+      "height": 40,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -30,
+          40
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "fastapi"
+      },
+      "endBinding": {
+        "elementId": "streamlit"
+      }
+    },
+    {
+      "type": "arrow",
+      "id": "a10",
+      "x": 130,
+      "y": 640,
+      "width": 0,
+      "height": 480,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -480
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "strokeColor": "#3e2723",
+      "strokeStyle": "solid",
+      "startBinding": {
+        "elementId": "streamlit"
+      },
+      "endBinding": {
+        "elementId": "src_apis"
+      }
+    }
+  ]
+}
