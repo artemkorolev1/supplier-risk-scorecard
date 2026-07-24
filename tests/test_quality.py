@@ -217,6 +217,8 @@ class TestQualityReport:
         )
         assert not report.passed
         assert len(report.errors) == 1
+        assert report.coverage == 0.5
+        assert report.fields == {}
 
 
 class TestCheckIntegration:

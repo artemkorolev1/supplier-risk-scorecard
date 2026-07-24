@@ -173,8 +173,6 @@ def _compute_completeness(df: pd.DataFrame, schema) -> tuple[float, float]:
 
 
 def _compute_field_stats(df: pd.DataFrame, schema) -> dict[str, dict]:
-    import numpy as np
-
     if hasattr(schema, "to_schema"):
         schema = schema.to_schema()
 

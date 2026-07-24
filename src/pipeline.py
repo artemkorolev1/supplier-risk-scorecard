@@ -48,7 +48,6 @@ def run_pipeline(company: str, output_dir: str | Path = "data", validate: bool =
     for collector_cls in [USAspendingCollector, SECEdgarCollector, GoogleNewsCollector]:
         collector = collector_cls(company)
         source_data = collector.collect()
-        source_data.raw = json.loads(json.dumps(source_data.raw, default=str))
         source_data.bronze_path = _save_bronze(source_data, output_dir, collector_cls.__name__)
         results[collector_cls.__name__] = source_data
 
@@ -67,8 +66,8 @@ def run_pipeline(company: str, output_dir: str | Path = "data", validate: bool =
                     "SEC EDGAR": (_flatten_sec_filing, SECFilingSchema),
                     "Google News": (_flatten_google_news, GoogleArticleSchema),
                 }
-                flattener, schema_cls = flat_map.get(source_data.source_name, (None, None))
-                if flattener and report.passed:
+                flattener, _ = flat_map.get(source_data.source_name, (None, None))
+                if flattener:
                     kwargs = {}
                     if source_data.source_name == "SEC EDGAR":
                         kwargs["summary"] = source_data.summary
