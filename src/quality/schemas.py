@@ -1,4 +1,10 @@
+from pandera.extensions import register_check_method
 from pandera.pandas import DataFrameModel, Field
+
+
+@register_check_method(statistics=["min_value"])
+def min_length(series, *, min_value):
+    return series.str.len() >= min_value
 
 
 class USAwardSchema(DataFrameModel):
@@ -24,7 +30,7 @@ class SECFilingSchema(DataFrameModel):
     period_of_report: str = Field(nullable=True)
     revenue: float = Field(nullable=True, ge=0)
     net_income: float = Field(nullable=True)
-    risk_factors: str = Field(nullable=True)
+    risk_factors: str = Field(nullable=True, min_length=1)
     business_description: str = Field(nullable=True)
     legal_proceedings: str = Field(nullable=True)
     legal_case_count: int = Field(ge=0)

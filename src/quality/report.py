@@ -1,7 +1,5 @@
-import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any
 
 import pandas as pd
 from pandera.errors import SchemaErrors
@@ -36,7 +34,7 @@ def _flatten_usa_spending(raw: dict) -> pd.DataFrame:
             "funding_agency": award.get("Funding Agency"),
             "awarding_agency": award.get("Awarding Agency"),
             "total_obligation": award.get("Total Obligation"),
-            "naics_code": str(award.get("naics_code", "")) if award.get("naics_code") else None,
+            "naics_code": str(award.get("naics_code", "")) if award.get("naics_code") is not None else None,
             "end_date": award.get("Period of Performance Current End Date"),
         })
     return pd.DataFrame(rows)
@@ -185,11 +183,11 @@ def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
         except SchemaErrors as exc:
             for err in exc.schema_errors:
                 all_errors.append({
-                "field": err.schema.name or str(err.schema),
-                "check": err.check,
-                "value": str(err.data) if hasattr(err, "data") else None,
-                "error": str(err),
-            })
+                    "field": err.schema.name or str(err.schema),
+                    "check": err.check,
+                    "value": str(err.data) if hasattr(err, "data") else None,
+                    "error": str(err),
+                })
 
         if source_name == "Google News" and len(df) > 1:
             titles = df["title"].dropna()
