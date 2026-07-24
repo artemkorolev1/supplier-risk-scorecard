@@ -3,12 +3,13 @@
 ```
 docs/
 ├── index.md                       ← you are here
-├── project-overview.md            — problem, existing solutions, what we're building, phases
+├── project-overview.md            — problem, existing solutions, phases
 │
 ├── research/                      — research findings, source evaluations, prompts
-├── architecture/                  — ADRs, design docs, diagrams, trade-off analysis
-├── specs/                         — data mappings, API contracts, scoring methodology
-├── plans/                         — phase plans, sprint breakdowns, task sequences
+├── references/                    — API reference docs per data source
+├── specs/                         — architecture design documents (this is the canonical design surface)
+├── plans/                         — phase plans, data coverage analysis, sprint breakdowns
+├── architecture/                  — ADRs, diagrams, trade-off analysis
 ├── decisions/                     — decision log / ADRs
 └── handoffs/                      — project handoffs, context handovers
 ```

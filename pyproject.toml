@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "supplier-risk-scorecard"
+version = "0.1.0"
+description = "Aggregate free public APIs to produce a supplier risk scorecard"
+requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "edgartools",
+    "pygooglenews",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
