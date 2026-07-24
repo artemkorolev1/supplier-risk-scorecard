@@ -182,11 +182,16 @@ def _compute_field_stats(df: pd.DataFrame, schema) -> dict[str, dict]:
         nulls = int(series.isna().sum())
         total = len(df)
 
+        try:
+            unique_count = int(series.nunique()) if series.dtype in ("object", "string") and total > 0 else None
+        except TypeError:
+            unique_count = None
+
         entry = {
             "required": not col_info.nullable,
             "dtype": str(series.dtype) if not series.empty else str(col_info.dtype),
             "nulls": f"{nulls}/{total}",
-            "unique": int(series.nunique()) if series.dtype in ("object", "string") and total > 0 else None,
+            "unique": unique_count,
         }
 
         if pd.api.types.is_numeric_dtype(series) and total > 0 and nulls < total:
@@ -196,7 +201,10 @@ def _compute_field_stats(df: pd.DataFrame, schema) -> dict[str, dict]:
                 "mean": float(series.mean()) if not pd.isna(series.mean()) else None,
             }
         elif series.dtype == "object" and total > 0 and nulls < total:
-            samples = series.dropna().unique()[:3].tolist()
+            try:
+                samples = series.dropna().unique()[:3].tolist()
+            except TypeError:
+                samples = []
             entry["samples"] = [str(s) for s in samples]
 
         fields[name] = entry
