@@ -192,12 +192,15 @@ class TestQualityReport:
             passed=True,
             errors=[],
             completeness=1.0,
+            coverage=1.0,
             row_count=5,
             freshness_days=10.0,
+            fields={},
         )
         assert report.passed
         assert len(report.errors) == 0
         assert report.completeness == 1.0
+        assert report.coverage == 1.0
 
     def test_passed_false_with_errors(self):
         report = QualityReport(
@@ -207,8 +210,10 @@ class TestQualityReport:
             passed=False,
             errors=[{"field": "title", "check": "not_nullable", "value": None, "error": "column 'title' failed not_nullable"}],
             completeness=0.5,
+            coverage=0.5,
             row_count=1,
             freshness_days=None,
+            fields={},
         )
         assert not report.passed
         assert len(report.errors) == 1
@@ -244,6 +249,9 @@ class TestCheckIntegration:
         assert report.passed
         assert report.row_count == 1
         assert report.completeness == 1.0
+        assert report.coverage == 1.0
+        assert "fields" in report.__dict__
+        assert "award_id" in report.fields
 
     def test_check_sec_edgar_valid(self):
         results = {
@@ -375,19 +383,55 @@ class TestCheckIntegration:
         assert report.row_count == 0
 
 
-class TestCompleteness:
-    def test_full_completeness(self):
-        df = pd.DataFrame([{"a": 1, "b": "x", "c": 3.0}])
+class TestCompletenessAndCoverage:
+    def test_full_required_all_present(self):
+        df = pd.DataFrame([{
+            "award_id": "ABC-123",
+            "recipient_name": "Test Corp",
+            "funding_agency": None,
+            "awarding_agency": None,
+            "total_obligation": 500000.0,
+            "naics_code": None,
+            "end_date": None,
+        }])
+        completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
+        assert completeness == 1.0
+        # 3 required fields (award_id, recipient_name, total_obligation) all present → 1.0
 
-        class FakeSchema:
-            __fields__ = {"a": ..., "b": ..., "c": ...}
+    def test_partial_required_missing(self):
+        df = pd.DataFrame([{
+            "award_id": "ABC-123",
+            "recipient_name": None,
+            "funding_agency": None,
+            "awarding_agency": None,
+            "total_obligation": 500000.0,
+            "naics_code": None,
+            "end_date": None,
+        }])
+        completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
+        assert completeness == pytest.approx(2 / 3)
 
-        assert _compute_completeness(df, FakeSchema) == 1.0
+    def test_coverage_optional_fields(self):
+        df = pd.DataFrame([{
+            "award_id": "ABC-123",
+            "recipient_name": "Test Corp",
+            "funding_agency": "DOD",
+            "awarding_agency": None,
+            "total_obligation": 500000.0,
+            "naics_code": "336411",
+            "end_date": None,
+        }])
+        completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
+        assert completeness == 1.0
+        # 4 optional fields (funding_agency, awarding_agency, naics_code, end_date): 2 non-null → 0.5
+        assert coverage == 0.5
 
-    def test_partial_completeness(self):
-        df = pd.DataFrame([{"a": 1, "b": None, "c": 3.0}])
-
-        class FakeSchema:
-            __fields__ = {"a": ..., "b": ..., "c": ...}
-
-        assert _compute_completeness(df, FakeSchema) == 2 / 3
+    def test_empty_dataframe(self):
+        df = pd.DataFrame({c: pd.Series(dtype=object) for c in [
+            "award_id", "recipient_name", "funding_agency", "awarding_agency",
+            "total_obligation", "naics_code", "end_date",
+        ]})
+        df["total_obligation"] = df["total_obligation"].astype(float)
+        completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
+        assert completeness == 0.0
+        assert coverage == 0.0

@@ -20,8 +20,10 @@ class QualityReport:
     passed: bool
     errors: list[dict] = field(default_factory=list)
     completeness: float = 1.0
+    coverage: float = 1.0
     row_count: int = 0
     freshness_days: float | None = None
+    fields: dict[str, dict] = field(default_factory=dict)
 
 
 def _flatten_usa_spending(raw: dict) -> pd.DataFrame:
@@ -132,13 +134,76 @@ def _compute_freshness(raw: dict, source_name: str) -> float | None:
     return (datetime.now(timezone.utc) - max_date).days
 
 
-def _compute_completeness(df: pd.DataFrame, schema) -> float:
-    expected = set(schema.__fields__)
+def _compute_completeness(df: pd.DataFrame, schema) -> tuple[float, float]:
+    from pandera.errors import SchemaErrors
+
+    if hasattr(schema, "to_schema"):
+        schema = schema.to_schema()
+
     if df.empty:
-        return 0.0
-    present = df.notna().sum().sum()
-    total = len(expected) * len(df)
-    return present / total if total > 0 else 1.0
+        return 0.0, 0.0
+
+    required_cols = {name for name, col in schema.columns.items() if not col.nullable}
+    optional_cols = {name for name, col in schema.columns.items() if col.nullable}
+
+    try:
+        schema.validate(df, lazy=True)
+        completeness = 1.0
+    except SchemaErrors as err:
+        failures = err.failure_cases
+        if not required_cols:
+            completeness = 1.0
+        else:
+            nulls_in_required = failures[
+                (failures["schema_context"] == "Column")
+                & (failures["check"] == "not_nullable")
+                & (failures["column"].isin(required_cols))
+            ]
+            required_cells = len(required_cols) * len(df)
+            completeness = 1.0 - len(nulls_in_required) / required_cells
+
+    if not optional_cols:
+        coverage = 1.0
+    else:
+        present = df[list(optional_cols)].notna().sum().sum()
+        total = len(optional_cols) * len(df)
+        coverage = present / total
+
+    return max(0.0, completeness), min(coverage, 1.0)
+
+
+def _compute_field_stats(df: pd.DataFrame, schema) -> dict[str, dict]:
+    import numpy as np
+
+    if hasattr(schema, "to_schema"):
+        schema = schema.to_schema()
+
+    fields = {}
+    for name, col_info in schema.columns.items():
+        series = df[name] if name in df.columns else pd.Series(dtype=object)
+        nulls = int(series.isna().sum())
+        total = len(df)
+
+        entry = {
+            "required": not col_info.nullable,
+            "dtype": str(series.dtype) if not series.empty else str(col_info.dtype),
+            "nulls": f"{nulls}/{total}",
+            "unique": int(series.nunique()) if series.dtype in ("object", "string") and total > 0 else None,
+        }
+
+        if pd.api.types.is_numeric_dtype(series) and total > 0 and nulls < total:
+            entry["stats"] = {
+                "min": float(series.min()) if not pd.isna(series.min()) else None,
+                "max": float(series.max()) if not pd.isna(series.max()) else None,
+                "mean": float(series.mean()) if not pd.isna(series.mean()) else None,
+            }
+        elif series.dtype == "object" and total > 0 and nulls < total:
+            samples = series.dropna().unique()[:3].tolist()
+            entry["samples"] = [str(s) for s in samples]
+
+        fields[name] = entry
+
+    return fields
 
 
 def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
@@ -155,8 +220,10 @@ def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
                 passed=False,
                 errors=[],
                 completeness=0.0,
+                coverage=0.0,
                 row_count=0,
                 freshness_days=None,
+                fields={},
             )
             continue
 
@@ -169,8 +236,10 @@ def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
                 passed=False,
                 errors=[{"field": "_source", "check": "schema_registered", "value": source_name, "error": f"No schema registered for source: {source_name}"}],
                 completeness=0.0,
+                coverage=0.0,
                 row_count=0,
                 freshness_days=None,
+                fields={},
             )
             continue
 
@@ -201,7 +270,8 @@ def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
                 })
 
         passed = len(all_errors) == 0
-        completeness = _compute_completeness(df, schema)
+        completeness, coverage = _compute_completeness(df, schema)
+        fields = _compute_field_stats(df, schema)
         row_count = len(df)
         freshness_days = _compute_freshness(raw, source_name)
 
@@ -212,8 +282,10 @@ def check(results: dict[str, SourceData]) -> dict[str, QualityReport]:
             passed=passed,
             errors=all_errors,
             completeness=completeness,
+            coverage=coverage,
             row_count=row_count,
             freshness_days=freshness_days,
+            fields=fields,
         )
 
     return reports
