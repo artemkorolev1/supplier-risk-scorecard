@@ -55,10 +55,7 @@ class SECEdgarCollector(BaseCollector):
                 net_income = None
 
         risk_factors = tenk.risk_factors if hasattr(tenk, "risk_factors") else None
-        risk_factors_excerpt = risk_factors[:1000] if risk_factors else None
-
         business = tenk.business if hasattr(tenk, "business") else None
-        business_description_excerpt = business[:1000] if business else None
 
         legal_text = None
         try:
@@ -97,7 +94,8 @@ class SECEdgarCollector(BaseCollector):
                 "net_income": net_income,
                 "filing_date": str(tenk.filing_date),
                 "legal_case_count": legal_case_count,
-                "risk_factors_excerpt": risk_factors_excerpt,
-                "business_description_excerpt": business_description_excerpt,
+                "risk_factors": risk_factors,
+                "business_description": business,
+                "legal_proceedings": legal_text,
             },
         )

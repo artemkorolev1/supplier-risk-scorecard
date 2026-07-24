@@ -2,6 +2,8 @@
 
 ## Phase 1 — Core (3 sources)
 
+Detailed strategy per source in linked reference docs.
+
 ### 1. USAspending.gov
 - **Auth**: None
 - **What it provides**: Federal contract awards, obligations, NAICS codes, agency breakdown
@@ -9,6 +11,7 @@
 - **Categories**: Cost, Compliance, Strategic Value
 - **API**: https://api.usaspending.gov/
 - **Fields filled**: Federal Price Compliance, Contract Adherence, Federal Contract Value
+- **Strategy**: All numeric — no NLP needed. See [usa-spending.md](usa-spending.md).
 
 ### 2. SEC EDGAR EFTS (Full-Text Search)
 - **Auth**: User-Agent header (any browser string)
@@ -17,6 +20,7 @@
 - **Categories**: Quality, Compliance, Responsiveness, Strategic Value
 - **API**: https://efts.sec.gov/
 - **Fields filled**: Quality concerns, Regulatory/Legal, Revenue, Employees (partial), R&D signal, Disputes/Lawsuits
+- **Strategy**: Extractive summarization (Sumy) for risk factors + classification for R&D detection + structural parsing for legal text. See [sec-edgar.md](sec-edgar.md).
 
 ### 3. Google News RSS
 - **Auth**: None
@@ -24,6 +28,7 @@
 - **Best for**: Real-time events, recalls, sentiment
 - **Categories**: Quality, Responsiveness, Compliance
 - **Fields filled**: Recall events, Quality sentiment, News sentiment, Disputes search
+- **Strategy**: Keyword-based topic classification + VADER sentiment. Deterministic, no GPU. See [google-news.md](google-news.md).
 
 ---
 
