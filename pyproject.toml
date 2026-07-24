@@ -11,6 +11,8 @@ dependencies = [
     "requests",
     "edgartools",
     "pygooglenews",
+    "pandera",
+    "pandas",
 ]
 
 [tool.pytest.ini_options]

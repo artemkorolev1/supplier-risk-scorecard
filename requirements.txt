@@ -3,3 +3,5 @@ edgartools
 pygooglenews
 jupyter
 pytest
+pandera
+pandas
