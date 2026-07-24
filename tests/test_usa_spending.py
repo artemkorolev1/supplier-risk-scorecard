@@ -89,6 +89,19 @@ class TestUSAspendingCollector:
         assert "Network failure" in result.error
         assert result.raw == {}
 
+    def test_bronze_silver_paths_default_to_none(self, mock_session):
+        mock_session.post.side_effect = [
+            _mock_response({
+                "results": [{"id": 42, "name": "Acme Corp", "duns": "123456789"}]
+            }),
+            _mock_response({"results": []}),
+        ]
+
+        collector = USAspendingCollector("Acme Corp")
+        result = collector.collect()
+        assert result.bronze_path is None
+        assert result.silver_path is None
+
     def test_summary_with_no_awards(self, mock_session):
         mock_session.post.side_effect = [
             _mock_response({"results": [{"id": 1, "name": "Co", "duns": "1"}]}),

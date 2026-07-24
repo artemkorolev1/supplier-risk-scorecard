@@ -92,6 +92,16 @@ class TestGoogleNewsCollector:
         assert result.summary["article_count"] == 0
         assert result.summary["articles"] == []
 
+    def test_bronze_silver_paths_default_to_none(self, collector):
+        mock_gn = MagicMock()
+        mock_gn.search.return_value = {"entries": []}
+
+        with patch("src.collectors.google_news.GoogleNews", return_value=mock_gn):
+            result = collector.collect()
+
+        assert result.bronze_path is None
+        assert result.silver_path is None
+
     def test_source_field_as_string(self, collector):
         entries = [
             {

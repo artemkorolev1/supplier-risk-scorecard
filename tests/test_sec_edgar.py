@@ -134,6 +134,40 @@ class TestSECEdgarCollector:
         assert result.summary["revenue"] == 400000000000.0
         assert result.summary["net_income"] is None
 
+    def test_bronze_silver_paths_default_to_none(self):
+        mock_tenk = MagicMock()
+        mock_tenk.filing_date = "2024-10-31"
+        mock_tenk.period_of_report = "2024-09-28"
+        mock_tenk.risk_factors = "Item 1A. Risk Factors."
+        mock_tenk.business = "Item 1. Business."
+
+        mock_financials = MagicMock()
+        mock_financials.get_revenue.return_value = 400000000000.0
+        mock_financials.get_net_income.return_value = 100000000000.0
+        mock_tenk.financials = mock_financials
+
+        mock_tenk.sections.get.return_value = None
+        mock_tenk.items = ["Item 1", "Item 1A"]
+
+        mock_company = MagicMock()
+        mock_company.cik = 320193
+        mock_company.name = "Apple Inc."
+        mock_company.tickers = ["AAPL"]
+        mock_company.latest_tenk = mock_tenk
+
+        mock_results = MagicMock()
+        mock_results.__len__.return_value = 1
+        mock_results.__getitem__.return_value = mock_company
+
+        collector = SECEdgarCollector("Apple")
+
+        with patch("src.collectors.sec_edgar.set_identity"), \
+             patch("src.collectors.sec_edgar.find", return_value=mock_results):
+            result = collector.collect()
+
+        assert result.bronze_path is None
+        assert result.silver_path is None
+
     def test_no_legal_proceedings(self):
         mock_tenk = MagicMock()
         mock_tenk.filing_date = "2024-10-31"

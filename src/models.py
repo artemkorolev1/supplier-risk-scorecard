@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 from typing import Optional
 
 
@@ -11,3 +12,5 @@ class SourceData:
     raw: dict
     summary: dict
     error: Optional[str] = None
+    bronze_path: Path | None = None
+    silver_path: Path | None = None
