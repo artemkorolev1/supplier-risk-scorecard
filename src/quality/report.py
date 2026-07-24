@@ -61,6 +61,12 @@ def _flatten_sec_filing(raw: dict, summary: dict | None = None) -> pd.DataFrame:
     }])
 
 
+import re
+
+def _strip_html(text: str | None) -> str | None:
+    return re.sub(r"<[^>]+>", "", text).strip() if text else None
+
+
 def _flatten_google_news(raw: dict) -> pd.DataFrame:
     entries = raw.get("entries", [])
     rows = []
@@ -72,7 +78,7 @@ def _flatten_google_news(raw: dict) -> pd.DataFrame:
             else entry.get("source"),
             "published": entry.get("published"),
             "link": entry.get("link"),
-            "snippet": entry.get("summary"),
+            "snippet": _strip_html(entry.get("summary")),
         })
     df = pd.DataFrame(rows)
     for col in ("title", "source", "published", "link", "snippet"):

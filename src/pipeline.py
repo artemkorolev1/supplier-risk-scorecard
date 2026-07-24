@@ -36,7 +36,7 @@ def _save_silver(df, source_data: SourceData, output_dir: Path, collector_cls_na
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     source_dir = source_data.source_name.replace(" ", "_")
     filename = f"{collector_cls_name}_{slug}_{date_str}.json"
-    path = _ensure_dir(output_dir / source_dir / "silver") / filename
+    path = _ensure_dir(output_dir / source_dir / "silver" / "flat") / filename
     import pandas as pd
     df.to_json(path, orient="records", indent=2)
     return path

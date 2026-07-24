@@ -53,8 +53,8 @@ class TestSECEdgarCollector:
         assert result.summary["net_income"] == 100000000000.0
         assert result.summary["filing_date"] == "2024-10-31"
         assert result.summary["legal_case_count"] == 2
-        assert "Risk Factors" in result.summary["risk_factors_excerpt"]
-        assert "Business" in result.summary["business_description_excerpt"]
+        assert "Risk Factors" in result.summary["risk_factors"]
+        assert "Business" in result.summary["business_description"]
         assert result.raw["cik"] == 320193
         assert result.raw["company_name"] == "Apple Inc."
 

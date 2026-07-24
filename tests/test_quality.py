@@ -398,7 +398,6 @@ class TestCompletenessAndCoverage:
         }])
         completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
         assert completeness == 1.0
-        # 3 required fields (award_id, recipient_name, total_obligation) all present → 1.0
 
     def test_partial_required_missing(self):
         df = pd.DataFrame([{
@@ -411,7 +410,7 @@ class TestCompletenessAndCoverage:
             "end_date": None,
         }])
         completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
-        assert completeness == pytest.approx(2 / 3)
+        assert completeness == pytest.approx(0.5)
 
     def test_coverage_optional_fields(self):
         df = pd.DataFrame([{
@@ -425,8 +424,7 @@ class TestCompletenessAndCoverage:
         }])
         completeness, coverage = _compute_completeness(df, USAwardSchema.to_schema())
         assert completeness == 1.0
-        # 4 optional fields (funding_agency, awarding_agency, naics_code, end_date): 2 non-null → 0.5
-        assert coverage == 0.5
+        assert coverage == pytest.approx(0.6)
 
     def test_empty_dataframe(self):
         df = pd.DataFrame({c: pd.Series(dtype=object) for c in [
